@@ -15,6 +15,12 @@ const schemas = [breadcrumbSchema([
   { name: 'Blog', url: '/our-blog/' }
 ])];
 
+// Text the blog search matches against: title, description, focus keyword, tags, slug.
+const searchText = (post: (typeof allPosts)[number]) =>
+  [post.data.title, post.data.description, post.data.focusKeyword, ...post.data.tags, post.slug.replace(/-/g, ' ')]
+    .join(' ')
+    .toLowerCase();
+
 const formatDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
@@ -33,9 +39,25 @@ const formatDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', 
         <p class="text-center text-ink-600 py-12">अभी कोई पोस्ट उपलब्ध नहीं। जल्द ही नए लेख जोड़े जाएँगे।</p>
       )}
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <form id="blog-search" role="search" class="max-w-2xl mx-auto mb-8" onsubmit="return false">
+        <label for="blog-search-input" class="block text-sm font-semibold text-maroon-900 mb-2">लेख खोजें · Search articles</label>
+        <div class="flex gap-2">
+          <input id="blog-search-input" type="search" name="q" autocomplete="off"
+            placeholder="जैसे: कर्कोटक, karkotak, मंगल दोष, cost"
+            class="flex-1 min-w-0 rounded-lg border border-gold-300 bg-white px-4 py-3 text-base text-ink-900 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+          <button type="submit" class="btn-call !px-5 !py-3 shrink-0" aria-label="खोजें">
+            <Icon name="mdi:magnify" class="w-5 h-5" />
+            <span class="hidden sm:inline">खोजें</span>
+          </button>
+        </div>
+        <p id="blog-search-count" class="text-sm text-ink-600 mt-2" aria-live="polite"></p>
+      </form>
+
+      <p id="blog-search-empty" class="hidden text-center text-ink-700 py-10">इस शब्द पर अभी कोई लेख नहीं मिला। दूसरा शब्द आज़माएँ या पंडित जी से सीधे पूछें — <a href={SITE.phone.tel} class="font-semibold text-saffron-700">{SITE.phone.display}</a></p>
+
+      <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {allPosts.map((post) => (
-          <article class="group bg-cream-50 border border-gold-200 rounded-xl overflow-hidden shadow-soft hover:shadow-cta transition-all">
+          <article data-search={searchText(post)} class="group bg-cream-50 border border-gold-200 rounded-xl overflow-hidden shadow-soft hover:shadow-cta transition-all">
             {post.data.image && (
               <a href={`/${post.slug}/`} class="block aspect-[16/10] overflow-hidden">
                 <img src={post.data.image} alt={post.data.imageAlt || post.data.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -69,4 +91,37 @@ const formatDate = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', 
       </a>
     </div>
   </section>
+
+  <script>
+    // Client-side blog search. Spaces and hyphens are ignored, so "kaalsarp" finds "kaal sarp".
+    const input = document.getElementById('blog-search-input') as HTMLInputElement | null;
+    const count = document.getElementById('blog-search-count');
+    const empty = document.getElementById('blog-search-empty');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#blog-grid > article'));
+    const squash = (t: string) => t.toLowerCase().replace(/[\s\-_.,|—:?]+/g, '');
+    const index = cards.map((c) => squash(c.dataset.search || ''));
+
+    function run(q: string) {
+      const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((card, i) => {
+        // every word must match, and the whole query squashed together also counts
+        const hit = terms.length === 0 || terms.every((t) => index[i].includes(squash(t))) || index[i].includes(squash(q));
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (count) count.textContent = terms.length ? `${shown} लेख मिले` : '';
+      if (empty) empty.classList.toggle('hidden', shown > 0);
+      const url = new URL(location.href);
+      if (terms.length) url.searchParams.set('q', q.trim()); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+
+    if (input) {
+      const initial = new URLSearchParams(location.search).get('q') || '';
+      if (initial) { input.value = initial; run(initial); }
+      input.addEventListener('input', () => run(input.value));
+      document.getElementById('blog-search')?.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+    }
+  </script>
 </BaseLayout>
