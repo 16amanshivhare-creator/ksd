@@ -25,9 +25,14 @@
 /कालसर्प-दोष-म्हणजे-काय/  /kaal-sarp-dosh-kya-hai/  301
 
 # 🔴 KSD core service page — Google was ranking these 404 variants (pos 27.5 + 28.8)
-# Redirect to new live service page at /kaal-sarp-dosh-puja-in-ujjain/ (added 2026-06-29).
-/kaal-sarp-dosh-puja-ujjain/      /kaal-sarp-dosh-puja-in-ujjain/   301
-/kaal-sarp-dosh-puja              /kaal-sarp-dosh-puja-in-ujjain/   301
-/kaal-sarp-dosh                   /kaal-sarp-dosh-puja-in-ujjain/   301
-/services/kaal-sarp-dosh-puja-ujjain  /kaal-sarp-dosh-puja-in-ujjain/   301
-/puja/kaal-sarp-dosh-puja-ujjain  /kaal-sarp-dosh-puja-in-ujjain/   301
+# 2026-11-28: the service page itself is now consolidated into the homepage, so every variant goes straight to /.
+/kaal-sarp-dosh-puja-ujjain/      /   301
+/kaal-sarp-dosh-puja              /   301
+/kaal-sarp-dosh                   /   301
+/services/kaal-sarp-dosh-puja-ujjain  /   301
+/puja/kaal-sarp-dosh-puja-ujjain  /   301
+
+# 2026-11-28: /kaal-sarp-dosh-puja-in-ujjain/ consolidated into the homepage.
+# It earned ~0 impressions for months while the homepage owned the same terms (duplicate suppression).
+/kaal-sarp-dosh-puja-in-ujjain/   /   301
+/kaal-sarp-dosh-puja-in-ujjain    /   301
