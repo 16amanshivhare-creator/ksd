@@ -26,6 +26,7 @@ export function localBusinessSchema() {
       longitude: SITE.address.geo.lng
     },
     hasMap: SITE.gmb.profileUrl,
+    sameAs: [SITE.gmb.profileUrl],
     // 2026-08-18 (ksd-011): site-wide aggregateRating REMOVED.
     // It emitted a hardcoded 5.0 / 145 — the IDENTICAL number mangaldoshnivaranpujaujjain.com
     // publishes for a DIFFERENT business at a DIFFERENT address, so at most one could be true
