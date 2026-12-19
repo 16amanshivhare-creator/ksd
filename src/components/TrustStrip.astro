@@ -2,8 +2,10 @@
 import { Icon } from 'astro-icon/components';
 import { SITE } from '@data/site';
 
+// specialty: the first tile names the page's puja. Default = Kaal Sarp (homepage/about).
+const { specialty = 'काल सर्प दोष विशेषज्ञ' } = Astro.props as { specialty?: string };
 const items = [
-  { icon: 'mdi:om', label: 'काल सर्प दोष विशेषज्ञ', sub: 'उज्जैन · वैदिक पंडित' },
+  { icon: 'mdi:om', label: specialty, sub: 'उज्जैन · वैदिक पंडित' },
   { icon: 'mdi:account-group', label: `${SITE.pandit.familiesServed} परिवार`, sub: 'सम्पन्न पूजाएँ' },
   // 2026-08-18 (ksd-011): the visible "5.0 ⭐ Google / 145+ रिव्यू" badge was removed along with the
   // JSON-LD aggregateRating. The 145 is hardcoded, unverifiable (the puja GMB listings are not in the

@@ -21,7 +21,11 @@ const {
   // 08-18 sweep — which nulled SITE.gmb.rating and removed the TrustStrip/JSON-LD halves — missed it
   // and the same unverifiable rating stayed above the fold. Do not restore without a real, verified
   // count from THIS listing's own Google Business Profile.
-  trustBadges = ['Kaal Sarp Dosh Puja Ujjain', '15+ Years Experience', '5,000+ Families', 'Ujjain · Mangalnath']
+  trustBadges = ['Kaal Sarp Dosh Puja Ujjain', '15+ Years Experience', '5,000+ Families', 'Ujjain · Mangalnath'],
+  // Hero checklist. The default is the Kaal Sarp list (homepage). Other service pages MUST pass their
+  // own — '12 प्रकार' belongs to Kaal Sarp Dosh only and was showing on the Mangal Dosh page too.
+  checklist = ['प्रामाणिक वैदिक विधि', '12 प्रकार का निवारण', 'सही मुहूर्त'],
+  cardTitle = 'काल सर्प दोष पूजा उज्जैन'
 } = Astro.props;
 ---
 
@@ -51,9 +55,9 @@ const {
       </div>
 
       <ul class="grid grid-cols-2 gap-x-4 gap-y-2 pt-3 text-sm text-ink-700">
-        <li class="flex items-center gap-1.5"><Icon name="mdi:check-circle" class="w-4 h-4 text-saffron-600 shrink-0" /> प्रामाणिक वैदिक विधि</li>
-        <li class="flex items-center gap-1.5"><Icon name="mdi:check-circle" class="w-4 h-4 text-saffron-600 shrink-0" /> 12 प्रकार का निवारण</li>
-        <li class="flex items-center gap-1.5"><Icon name="mdi:check-circle" class="w-4 h-4 text-saffron-600 shrink-0" /> सही मुहूर्त</li>
+        {checklist.map((c) => (
+          <li class="flex items-center gap-1.5"><Icon name="mdi:check-circle" class="w-4 h-4 text-saffron-600 shrink-0" /> {c}</li>
+        ))}
         <li class="flex items-center gap-1.5"><Icon name="mdi:check-circle" class="w-4 h-4 text-saffron-600 shrink-0" /> ₹{SITE.pricing.starting.toLocaleString('en-IN')} से · सामग्री सहित</li>
       </ul>
     </div>
@@ -75,7 +79,7 @@ const {
       <div class="absolute bottom-3 left-3 right-3 bg-cream-50/95 backdrop-blur rounded-lg p-3 flex items-center gap-3 shadow-soft">
         <div class="text-2xl">🪔</div>
         <div class="text-xs leading-tight">
-          <p class="font-semibold text-maroon-900">काल सर्प दोष पूजा उज्जैन</p>
+          <p class="font-semibold text-maroon-900">{cardTitle}</p>
           <p class="text-ink-600">शिप्रा तट · महाकाल की नगरी · वैदिक विधि</p>
         </div>
       </div>

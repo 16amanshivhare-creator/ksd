@@ -52,12 +52,12 @@ const schemas = [breadcrumbSchema([
     <div class="container-wide max-w-5xl">
       <div class="aspect-video rounded-xl overflow-hidden border border-gold-200 shadow-soft bg-white">
         <iframe
-          src={`https://www.google.com/maps?q=${SITE.address.geo.lat},${SITE.address.geo.lng}&z=17&output=embed`}
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.5730450726783!2d75.78613709999999!3d23.2222254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396377edb42be463%3A0xc670b32609cdcf3f!2sKaal%20Sarp%20Dosh%20Puja%20Ujjain%20%7C%20Mahamrityunjaya%20Jaap%20Ujjain!5e0!3m2!1sen!2sin!4v1796917236748!5m2!1sen!2sin"
           width="100%"
           height="100%"
           style="border:0"
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
+          referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
           title="Kaal Sarp Dosh Puja Ujjain — Google Maps Location"
         ></iframe>
